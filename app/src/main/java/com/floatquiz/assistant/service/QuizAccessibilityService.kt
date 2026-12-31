@@ -114,16 +114,7 @@ class QuizAccessibilityService : AccessibilityService() {
                                 swBitmap.recycle()
                             }
 
-                            takeScreenshotApi30(maxDimension, jpegQuality, onComplete)
-    }
-
-    @RequiresApi(Build.VERSION_CODES.R)
-    private fun takeScreenshotApi30(
-        maxDimension: Int,
-        jpegQuality: Int,
-        onComplete: (Result<String>) -> Unit
-    ) {
-        try {
+                            try {
                                 val baos = ByteArrayOutputStream()
                                 scaledBitmap.compress(Bitmap.CompressFormat.JPEG, jpegQuality, baos)
                                 Base64.encodeToString(baos.toByteArray(), Base64.NO_WRAP)
