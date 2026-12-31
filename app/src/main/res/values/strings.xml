@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">浮窗解题助手</string>
+    <string name="accessibility_service_label">浮窗解题读屏服务</string>
+    <string name="accessibility_service_description">仅在你点击悬浮窗按钮时读取当前屏幕的题目文字（或按需在内存中提取一帧画面）以调用你配置的 AI API 进行解题，不会后台监听输入或上传隐私。</string>
+    <string name="notification_channel_name">悬浮窗运行状态</string>
+    <string name="notification_title">浮窗解题助手运行中</string>
+    <string name="notification_text">点击悬浮球即可通过无障碍读屏解题</string>
+</resources>
