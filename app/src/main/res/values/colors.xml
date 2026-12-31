@@ -1,22 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="primary">#2563EB</color>
-    <color name="primary_dark">#1D4ED8</color>
-    <color name="on_primary">#FFFFFF</color>
-    <color name="surface_bg">#F8FAFC</color>
-    <color name="card_bg">#FFFFFF</color>
-    <color name="text_primary">#0F172A</color>
-    <color name="text_secondary">#475569</color>
-    <color name="status_ok">#16A34A</color>
-    <color name="status_warn">#D97706</color>
-    <color name="status_error">#DC2626</color>
+    <!-- Cyber-Emerald & Arcane Dark Glass Palette -->
+    <color name="primary">#10B981</color>
+    <color name="primary_dark">#059669</color>
+    <color name="accent_cyan">#38BDF8</color>
+    <color name="accent_violet">#8B5CF6</color>
+    <color name="on_primary">#03140E</color>
+
+    <color name="surface_bg">#070B14</color>
+    <color name="card_glass_bg">#C80B1220</color>
+    <color name="card_glass_stroke">#5534D399</color>
+    <color name="input_bg">#990F172A</color>
+    <color name="input_stroke">#475569</color>
+    <color name="chip_bg">#AA111827</color>
+    <color name="chip_bg_checked">#DD059669</color>
+
+    <color name="text_primary">#F8FAFC</color>
+    <color name="text_secondary">#CBD5E1</color>
+    <color name="text_muted">#94A3B8</color>
+
+    <color name="status_ok">#34D399</color>
+    <color name="status_warn">#FBBF24</color>
+    <color name="status_error">#F87171</color>
 
     <!-- Overlay Dark High-Contrast Palette -->
-    <color name="overlay_panel_bg">#EE111827</color>
-    <color name="overlay_panel_stroke">#475569</color>
-    <color name="overlay_header_bg">#1E293B</color>
-    <color name="overlay_btn_bg">#334155</color>
-    <color name="overlay_preview_bg">#0F172A</color>
+    <color name="overlay_panel_bg">#EE090E1A</color>
+    <color name="overlay_panel_stroke">#8010B981</color>
+    <color name="overlay_header_bg">#162033</color>
+    <color name="overlay_btn_bg">#1E293B</color>
+    <color name="overlay_preview_bg">#CC060A12</color>
     <color name="overlay_text_primary">#F8FAFC</color>
     <color name="overlay_text_secondary">#94A3B8</color>
 </resources>

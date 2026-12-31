@@ -7,19 +7,25 @@ class ConfigRepository(context: Context) {
     private val prefs = context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 
     fun load(): AppConfig {
+        val savedBaseUrl = prefs.getString(KEY_BASE_URL, AppConfig.DEFAULT_BASE_URL)
+            ?.trim()
+            .orEmpty()
+            .ifEmpty { AppConfig.DEFAULT_BASE_URL }
+        val savedProviderId = prefs.getString(KEY_PROVIDER_ID, null)
+        val resolvedPreset = AppConfig.findPreset(savedProviderId, savedBaseUrl)
+
         return AppConfig(
-            baseUrl = prefs.getString(KEY_BASE_URL, AppConfig.DEFAULT_BASE_URL)
-                ?.trim()
-                .orEmpty()
-                .ifEmpty { AppConfig.DEFAULT_BASE_URL },
+            providerId = resolvedPreset.id,
+            baseUrl = savedBaseUrl,
             apiKey = prefs.getString(KEY_API_KEY, "")?.trim().orEmpty(),
-            textModel = prefs.getString(KEY_TEXT_MODEL, AppConfig.DEFAULT_TEXT_MODEL)
+            textModel = prefs.getString(KEY_TEXT_MODEL, resolvedPreset.defaultTextModel)
                 ?.trim()
                 .orEmpty()
-                .ifEmpty { AppConfig.DEFAULT_TEXT_MODEL },
-            visionModel = prefs.getString(KEY_VISION_MODEL, AppConfig.DEFAULT_VISION_MODEL)
+                .ifEmpty { resolvedPreset.defaultTextModel },
+            visionModel = prefs.getString(KEY_VISION_MODEL, resolvedPreset.defaultVisionModel)
                 ?.trim()
-                .orEmpty(),
+                .orEmpty()
+                .ifEmpty { resolvedPreset.defaultVisionModel },
             systemPrompt = prefs.getString(KEY_SYSTEM_PROMPT, AppConfig.DEFAULT_SYSTEM_PROMPT)
                 ?.trim()
                 .orEmpty()
@@ -31,6 +37,7 @@ class ConfigRepository(context: Context) {
 
     fun save(config: AppConfig) {
         prefs.edit()
+            .putString(KEY_PROVIDER_ID, config.providerId.trim())
             .putString(KEY_BASE_URL, config.baseUrl.trim())
             .putString(KEY_API_KEY, config.apiKey.trim())
             .putString(KEY_TEXT_MODEL, config.textModel.trim())
@@ -43,6 +50,7 @@ class ConfigRepository(context: Context) {
 
     companion object {
         private const val PREFS_NAME = "float_quiz_config"
+        private const val KEY_PROVIDER_ID = "provider_id"
         private const val KEY_BASE_URL = "base_url"
         private const val KEY_API_KEY = "api_key"
         private const val KEY_TEXT_MODEL = "text_model"

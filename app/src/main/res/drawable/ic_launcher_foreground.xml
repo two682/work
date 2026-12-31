@@ -1,13 +1,63 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+
+    <!-- Dark Anti-Magic Wing (Left) -->
     <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M34,30h40c3.3,0 6,2.7 6,6v30c0,3.3 -2.7,6 -6,6H50l-12,10V72h-4c-3.3,0 -6,-2.7 -6,-6V36C28,32.7 30.7,30 34,30z" />
+        android:fillColor="#0B0F19"
+        android:pathData="M48,54 C38,44 26,38 20,26 C24,39 23,49 27,57 C23,55 19,53 18,50 C22,63 32,71 46,72 Z"
+        android:strokeWidth="1.4"
+        android:strokeColor="#EF4444" />
+
+    <!-- Emerald Wind Spirit Wing (Right) -->
     <path
-        android:fillColor="#2563EB"
-        android:pathData="M42,45h24v4H42zM42,54h16v4H42z" />
+        android:pathData="M60,54 C70,44 82,38 88,26 C84,39 85,49 81,57 C85,55 89,53 90,50 C86,63 76,71 62,72 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="88"
+                android:endY="72"
+                android:startX="60"
+                android:startY="26"
+                android:type="linear">
+                <item android:color="#6EE7B7" android:offset="0.0" />
+                <item android:color="#10B981" android:offset="0.6" />
+                <item android:color="#0EA5E9" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Central Diamond Crest Shield -->
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M54,25 L72,54 L54,83 L36,54 Z"
+        android:strokeWidth="2.2"
+        android:strokeColor="#34D399" />
+
+    <!-- Glowing Four-Point AI Star / Magic Spark inside Crest -->
+    <path android:pathData="M54,35 L58.2,49.8 L70,54 L58.2,58.2 L54,73 L49.8,58.2 L38,54 L49.8,49.8 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="54"
+                android:endY="73"
+                android:startX="54"
+                android:startY="35"
+                android:type="linear">
+                <item android:color="#FFFFFF" android:offset="0.0" />
+                <item android:color="#6EE7B7" android:offset="0.55" />
+                <item android:color="#38BDF8" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Top & Bottom Energy Dots -->
+    <path
+        android:fillColor="#FDE047"
+        android:pathData="M54,20 m-2.2,0 a2.2,2.2 0 1,0 4.4,0 a2.2,2.2 0 1,0 -4.4,0" />
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M54,88 m-2.2,0 a2.2,2.2 0 1,0 4.4,0 a2.2,2.2 0 1,0 -4.4,0" />
 </vector>
